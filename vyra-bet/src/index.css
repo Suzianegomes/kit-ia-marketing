@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-bg font-sans text-text antialiased;
+  }
+  ::selection {
+    @apply bg-magenta/40;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold uppercase tracking-wide transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-magenta {
+    @apply btn bg-magenta text-white hover:bg-magenta hover:shadow-glow-magenta hover:brightness-110;
+  }
+  .btn-gold {
+    @apply btn bg-gold text-bg hover:shadow-glow-gold hover:brightness-105;
+  }
+  .btn-ghost {
+    @apply btn border border-border bg-panel text-text hover:border-magenta/60 hover:text-white;
+  }
+  .panel {
+    @apply rounded-2xl border border-border bg-panel;
+  }
+  .input {
+    @apply w-full rounded-xl border border-border bg-bg px-4 py-3 text-sm text-text placeholder:text-faint transition focus:border-magenta focus:outline-none focus:ring-2 focus:ring-magenta/30;
+  }
+  .section-title {
+    @apply font-display text-lg font-bold uppercase tracking-wide text-text md:text-xl;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
