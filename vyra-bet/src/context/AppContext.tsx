@@ -56,8 +56,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const notify = useCallback((message: string, tone: Toast['tone'] = 'success') => {
     const id = Date.now() + Math.random()
-    setToasts((t) => [...t, { id, message, tone }])
-    window.setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3500)
+    setToasts((t) => [...t.slice(-1), { id, message, tone }])
+    window.setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 2800)
   }, [])
 
   const toggleSelection = useCallback((match: Match, pick: Pick) => {
