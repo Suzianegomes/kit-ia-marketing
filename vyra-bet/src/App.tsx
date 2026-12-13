@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, MemoryRouter, Route, Routes } from 'react-router-dom'
 import { AppProvider } from './context/AppContext'
 import Layout from './components/Layout'
 import Home from './pages/Home'
@@ -9,10 +9,13 @@ import Vip from './pages/Vip'
 import ResponsibleGaming from './pages/ResponsibleGaming'
 import NotFound from './pages/NotFound'
 
+// No modo "artifact" (página do Claude) usamos MemoryRouter, pois a URL não pode ter caminhos.
+const Router = import.meta.env.MODE === 'artifact' ? MemoryRouter : BrowserRouter
+
 export default function App() {
   return (
     <AppProvider>
-      <BrowserRouter>
+      <Router>
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Home />} />
@@ -25,7 +28,7 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
-      </BrowserRouter>
+      </Router>
     </AppProvider>
   )
 }

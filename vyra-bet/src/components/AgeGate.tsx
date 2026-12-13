@@ -7,10 +7,20 @@ const KEY = 'vyra-age-confirmed'
 
 /** Aviso de idade na primeira visita. A resposta fica salva no localStorage. */
 export default function AgeGate() {
-  const [answer, setAnswer] = useState<string | null>(() => localStorage.getItem(KEY))
+  const [answer, setAnswer] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem(KEY)
+    } catch {
+      return null
+    }
+  })
 
   const reply = (value: 'sim' | 'nao') => {
-    localStorage.setItem(KEY, value)
+    try {
+      localStorage.setItem(KEY, value)
+    } catch {
+      /* sem localStorage: vale só nesta visita */
+    }
     setAnswer(value)
   }
 

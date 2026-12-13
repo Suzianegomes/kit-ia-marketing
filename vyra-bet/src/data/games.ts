@@ -4,7 +4,7 @@ import type { Game } from '../types'
  * Jogos fictícios. As imagens ficam em public/images/games/<id>.png
  * (proporção 3:4, ex.: 600x800). Para trocar, basta substituir o arquivo.
  */
-const img = (id: string) => `/images/games/${id}.png`
+const img = (id: string) => `images/games/${id}.png`
 const P = 'VYRA Originals'
 
 export const games: Game[] = [

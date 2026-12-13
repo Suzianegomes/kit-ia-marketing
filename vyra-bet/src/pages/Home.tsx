@@ -75,7 +75,7 @@ export default function Home() {
           highlight="Até 15% de Cashback"
           cta="Saiba mais"
           onCta={() => navigate('/vip')}
-          image="/images/promos/vip.png"
+          image="images/promos/vip.png"
           tone="gold"
         />
         <PromoBanner
@@ -85,7 +85,7 @@ export default function Home() {
           highlight="Prêmios de até R$ 100.000"
           cta="Participar"
           onCta={() => navigate('/promocoes#torneios')}
-          image="/images/promos/torneios.png"
+          image="images/promos/torneios.png"
         >
           <div>
             <p className="mb-1.5 text-xs text-faint">Termina em</p>
